@@ -1,0 +1,89 @@
+# ===== Dependencies =====
+node_modules/
+.pnp
+.pnp.js
+
+# ===== Rust / Tauri 构建产物 =====
+src-tauri/target/
+src-tauri/gen/
+**/*.rs.bk
+# 注意：Cargo.lock 应该提交（二进制应用，非库）
+
+# ===== npm / yarn =====
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm
+.yarn/cache
+.yarn/install-state.gz
+.yarn/build-state.yml
+
+# ===== 构建输出 =====
+dist/
+build/
+out/
+release/
+*.exe
+*.dll
+*.so
+*.dylib
+*.msi
+*.app
+*.dmg
+*.deb
+*.rpm
+*.AppImage
+*.snap
+!src-tauri/icons/icon.ico
+!src-tauri/icons/icon.icns
+
+# ===== IDE / 编辑器 =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+*.sublime-workspace
+*.sublime-project
+.history/
+.cache/
+
+# ===== 操作系统 =====
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ===== 环境与本地配置 =====
+.env
+.env.local
+.env.*.local
+*.local
+config.local.json
+
+# ===== 日志 =====
+*.log
+logs/
+
+# ===== 测试覆盖率 =====
+coverage/
+.nyc_output/
+
+# ===== Tauri 开发临时 =====
+src-tauri/WixTools/
+src-tauri/nsis/
+
+# ===== 安全（永远不要提交令牌/密钥）=====
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+.envrc

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>CacheZone 设置</title>
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<div class="settings">
+  <div class="sidebar">
+    <div class="item active" data-panel="general">通用</div>
+    <div class="item" data-panel="edges">边缘</div>
+    <div class="item" data-panel="hotkeys">热键</div>
+    <div class="item" data-panel="menu">菜单</div>
+    <div class="item" data-panel="storage">存储</div>
+    <div class="item" data-panel="about">关于</div>
+  </div>
+  <div class="main">
+
+    <!-- 通用 -->
+    <div class="panel active" id="panel-general">
+      <h2>通用</h2>
+      <div class="hint">基础行为开关</div>
+      <div class="row">
+        <div>
+          <div class="label">开机自启</div>
+          <div class="desc">通过 Task Scheduler 登录时静默启动</div>
+        </div>
+        <div class="switch" data-field="autostart"></div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="label">完全隐形（无托盘图标）</div>
+          <div class="desc">关闭后右下角显示托盘图标便于退出</div>
+        </div>
+        <div class="switch on" data-field="fully_hidden"></div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="label">操作反馈 toast</div>
+          <div class="desc">存入/取出时在鼠标处显示瞬时提示</div>
+        </div>
+        <div class="switch on" data-field="show_toast"></div>
+      </div>
+    </div>
+
+    <!-- 边缘 -->
+    <div class="panel" id="panel-edges">
+      <h2>边缘条</h2>
+      <div class="hint">拖入文件时哪些边缘接收 + 视觉反馈</div>
+      <div class="row">
+        <div><div class="label">启用上边缘</div></div>
+        <div class="switch on" data-field="edges_enabled.top"></div>
+      </div>
+      <div class="row">
+        <div><div class="label">启用左边缘</div></div>
+        <div class="switch on" data-field="edges_enabled.left"></div>
+      </div>
+      <div class="row">
+        <div><div class="label">启用右边缘</div></div>
+        <div class="switch on" data-field="edges_enabled.right"></div>
+      </div>
+      <div class="row">
+        <div><div class="label">启用下边缘</div><div class="desc">默认关，避免与任务栏冲突</div></div>
+        <div class="switch" data-field="edges_enabled.bottom"></div>
+      </div>
+      <div class="row">
+        <div><div class="label">被动厚度</div><div class="desc">默认隐形时的厚度（px）</div></div>
+        <input type="range" min="2" max="12" data-field="edge_thickness">
+        <span class="range-val" id="val-edge_thickness">6</span>
+      </div>
+      <div class="row">
+        <div><div class="label">苏醒厚度</div><div class="desc">拖入悬停时扩展到多宽（px）</div></div>
+        <input type="range" min="20" max="120" data-field="edge_awake_thickness">
+        <span class="range-val" id="val-edge_awake_thickness">60</span>
+      </div>
+    </div>
+
+    <!-- 热键 -->
+    <div class="panel" id="panel-hotkeys">
+      <h2>热键</h2>
+      <div class="hint">所有快捷键可在输入框内重新按下录制</div>
+      <div class="row">
+        <div><div class="label">取出菜单</div><div class="desc">在鼠标右下角弹出列表</div></div>
+        <input type="text" data-field="hotkey_show_menu" readonly>
+      </div>
+      <div class="row">
+        <div><div class="label">缓存当前剪贴板</div><div class="desc">自动检测：文件优先（CF_HDROP）→ 文本</div></div>
+        <input type="text" data-field="hotkey_cache_clipboard" readonly>
+      </div>
+      <div class="row">
+        <div><div class="label">打开设置</div></div>
+        <input type="text" data-field="hotkey_open_settings" readonly>
+      </div>
+      <div class="row">
+        <div><div class="label">退出程序</div></div>
+        <input type="text" data-field="hotkey_quit" readonly>
+      </div>
+    </div>
+
+    <!-- 菜单 -->
+    <div class="panel" id="panel-menu">
+      <h2>菜单</h2>
+      <div class="hint">取出列表的视觉与行为</div>
+      <div class="row">
+        <div><div class="label">最大显示条目</div></div>
+        <input type="number" min="3" max="30" data-field="menu_max_items">
+      </div>
+      <div class="row">
+        <div><div class="label">菜单宽度</div></div>
+        <input type="range" min="280" max="480" data-field="menu_width">
+        <span class="range-val" id="val-menu_width">340</span>
+      </div>
+      <div class="row">
+        <div><div class="label">行高</div></div>
+        <input type="range" min="24" max="44" data-field="menu_item_height">
+        <span class="range-val" id="val-menu_item_height">32</span>
+      </div>
+      <div class="row">
+        <div><div class="label">字号</div></div>
+        <input type="number" min="10" max="16" data-field="menu_font_size">
+      </div>
+      <div class="row">
+        <div><div class="label">输入过滤</div><div class="desc">菜单打开后打字按文件名过滤</div></div>
+        <div class="switch on" data-field="menu_input_filter"></div>
+      </div>
+    </div>
+
+    <!-- 存储 -->
+    <div class="panel" id="panel-storage">
+      <h2>存储</h2>
+      <div class="hint">缓存位置、容量、淘汰策略</div>
+      <div class="row">
+        <div><div class="label">存储目录</div></div>
+        <span id="items-dir" class="path">…</span>
+      </div>
+      <div class="row">
+        <div><div class="label">总容量上限</div></div>
+        <input type="number" min="64" max="32768" data-field="max_total_size_mb">
+        <span class="unit">MB</span>
+      </div>
+      <div class="row">
+        <div><div class="label">超限时淘汰比例</div><div class="desc">超出上限时按 LRU 淘汰最旧条目</div></div>
+        <input type="range" min="5" max="40" data-field="lru_evict_percent" data-divide="100">
+        <span class="range-val" id="val-lru_evict_percent">15%</span>
+      </div>
+      <div class="row">
+        <div><div class="label">自动清理天数</div><div class="desc">超过 N 天未使用的条目自动删除，0 表示不清理</div></div>
+        <input type="number" min="0" max="365" data-field="auto_clear_days">
+        <span class="unit">天</span>
+      </div>
+      <div class="row">
+        <div><div class="label">已用空间</div></div>
+        <span id="stats-info">… / …</span>
+      </div>
+      <div class="row">
+        <div><div class="label">打开存储目录</div></div>
+        <button class="btn" id="btn-open-dir">打开</button>
+      </div>
+      <div class="row">
+        <div><div class="label">清空全部缓存</div><div class="desc">不可恢复</div></div>
+        <button class="btn danger" id="btn-clear-all">清空</button>
+      </div>
+    </div>
+
+    <!-- 关于 -->
+    <div class="panel" id="panel-about">
+      <h2>关于</h2>
+      <div class="hint">版本与日志</div>
+      <div class="row">
+        <div><div class="label">版本</div></div>
+        <span class="value">0.1.0</span>
+      </div>
+      <div class="row">
+        <div><div class="label">构建</div></div>
+        <span class="value">Tauri 2 + Rust</span>
+      </div>
+      <div class="row">
+        <div><div class="label">数据目录</div></div>
+        <span id="about-dir" class="path">…</span>
+      </div>
+      <div class="row">
+        <div><div class="label">退出程序</div></div>
+        <button class="btn danger" id="btn-quit">退出</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Edge</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+  }
+  .glow {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    transition: background 0.12s ease-out;
+  }
+  /* 蓝色：拖入悬停（可释放提示） */
+  .glow.blue {
+    background: linear-gradient(var(--grad-dir), rgba(50, 110, 200, 0.65), rgba(50, 110, 200, 0.08));
+    box-shadow: inset 0 0 16px rgba(80, 140, 220, 0.35);
+  }
+  /* 绿色：松手瞬间（成功反馈） */
+  .glow.green {
+    background: linear-gradient(var(--grad-dir), rgba(80, 200, 120, 0.85), rgba(80, 200, 120, 0.12));
+    box-shadow: inset 0 0 20px rgba(120, 230, 150, 0.45);
+  }
+  body[data-edge="top"]    .glow { --grad-dir: to bottom; }
+  body[data-edge="left"]   .glow { --grad-dir: to right; }
+  body[data-edge="right"]  .glow { --grad-dir: to left; }
+  body[data-edge="bottom"] .glow { --grad-dir: to top; }
+</style>
+</head>
+<body data-edge="top">
+<div class="glow" id="glow"></div>
+<script>
+  // 接收 Rust 端 awake/sleep 切换
+  window.__edgeAwake = function(on) {
+    const g = document.getElementById('glow');
+    if (on) {
+      g.classList.add('blue');
+      g.classList.remove('green');
+    } else {
+      g.classList.remove('blue');
+      g.classList.remove('green');
+    }
+  };
+  // 松手瞬间：蓝转绿
+  window.__edgeDrop = function() {
+    const g = document.getElementById('glow');
+    g.classList.remove('blue');
+    g.classList.add('green');
+  };
+</script>
+</body>
+</html>
